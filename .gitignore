@@ -21,3 +21,12 @@ venv/
 
 # VS Code settings
 .vscode/
+
+# Config files
+main/config.json
+
+# Log files
+main/log.txt
+
+# Backup files
+main/login.py.bak

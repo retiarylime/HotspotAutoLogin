@@ -10,24 +10,58 @@ HotspotAutoLogin is a script that designed to automate the login process for Wi-
 
 ## `How to Run?`
 
-### Option 1: Executable Script
+### Option 1: Executable Script (Windows)
 - If you don't want to install Python, you can download the precompiled executable version from the Releases section.
 [Download the Latest Executable (.exe) Release](https://github.com/denizsafak/HotspotAutoLogin/releases/latest)
 - Double-click on HotspotAutoLogin.exe to launch the application.
 
-### Option 2: Run with Python
+### Option 2: Run with Python (Windows)
 - Clone or [download the repository](https://github.com/denizsafak/HotspotAutoLogin/archive/refs/heads/main.zip) to your local machine.
 - Extract from zip.
 - Run "run.bat" file.
+
+### Option 3: Run on Linux
+- Clone the repository: `git clone https://github.com/retiarylime/HotspotAutoLogin.git`
+- Navigate to the `main` directory.
+- Install dependencies: `pip install -r requirements.txt`
+- Run the Linux-specific script: `python3 HotspotAutoLogin_Linux.py`
+
+#### Creating a Desktop Launcher (Linux)
+To create a desktop launcher for easy access:
+
+1. **Copy the desktop file:**
+   ```bash
+   cp main/HotspotAutoLogin.desktop ~/.local/share/applications/
+   ```
+
+2. **Edit the desktop file to match your paths:**
+   ```bash
+   nano ~/.local/share/applications/HotspotAutoLogin.desktop
+   ```
+   Update the paths in `Exec` and `Icon` to point to your actual installation directory. For example:
+   ```
+   Exec=/home/yourusername/HotspotAutoLogin/main/.venv/bin/python /home/yourusername/HotspotAutoLogin/main/HotspotAutoLogin_Linux.py
+   Icon=/home/yourusername/HotspotAutoLogin/main/icon.png
+   ```
+
+3. **Make the desktop file executable:**
+   ```bash
+   chmod +x ~/.local/share/applications/HotspotAutoLogin.desktop
+   ```
+
+The launcher will now appear in your applications menu and can be added to your desktop or dock.
 
 ## `Features`
 - The script will continuously monitor the internet connection. When you connect to the specified SSID but there is no internet access, it will attempt to log in automatically.
 - If you are connected to the correct SSID but lack internet access, the script attempts to log in by sending an POST request to the provided URL with the specified credentials. If the login is successful, the script will continue monitoring.
 - Any important events or actions taken by the script are logged both in a log file (log.txt) and in the log window that can be accessed via the system tray icon.
-- The script reads its configuration from a config.json file. This file contains the necessary information, such as your login credentials, the URL of the authentication portal, the SSID (network name) to which you want to connect, and the frequency of network checks in seconds.
+- The script reads its configuration from a config.json file. This file contains the necessary information, such as your login credentials, the URL of the authentication portal, the SSID (network name) to which you want to connect, the frequency of network checks in seconds, and icon path for the application.
+- Supports both Wi-Fi and Ethernet connections with automatic network detection.
+- Cross-platform support for Windows and Linux with platform-specific optimizations.
 
 ## `Usage`
-- Edit the config.json file with your specific information, including your login credentials, the portal URL, the SSID of the network you want to connect to, and the check interval in seconds. [Click to learn how to Configure the config.json](#how-to-configure-the-configjson)
+- **GUI Method (Recommended):** When you run the script, a profile selection window appears. Click "Add new" to create profiles through a user-friendly interface without editing config.json manually.
+- **Manual Configuration:** Edit the config.json file with your specific information, including your login credentials, the portal URL, the SSID of the network you want to connect to, and the check interval in seconds. [Click to learn how to Configure the config.json](#how-to-configure-the-configjson)
 - When you run the script, a system tray icon will appear. Right-click on the icon to access options like showing the log or exiting the application.
 - You can view the log of the script's actions by clicking the "Show Log" option in the system tray menu.
 
@@ -57,59 +91,108 @@ HotspotAutoLogin is a script that designed to automate the login process for Wi-
 
 `"check_every_second":` The frequency of the script for checking your internet connection status. For example "100", it will try to check the internet every 100 seconds.
 
-> ## Example useage:
+`"target_url":` (Optional) The URL to navigate to after successful login. Useful for captive portals that redirect to a success page.
+
+`"firefox_options":` (Optional) Firefox-specific options. Currently supports "profile" to specify the Firefox profile path for automation.
+
+`"icon_path":` Path to the icon file used by the application for system tray and desktop launcher.
+
+> ## Example usage:
 > 
 
 ```json
 {
-    "profiles": [
-        {
-            "name": "Example Wi-Fi",
-            "ssid": "EXAMPLE_WIFI_5G",
-            "url": "https://connect.schoolwifi.com/api/portal/dynamic/authenticate",
-            "internet_check_url": "8.8.8.8",
-            "payload": {
-                "username": "85795013@myschool.com",
-                "password": "123455678"
-            },
-            "headers": {
-                "Content-Type": "application/json;charset=UTF-8",
-                "Connection": "keep-alive",
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
-            },
-            "check_every_second": 600,
-            "dialog_geometry": {
-                "width": 1024,
-                "height": 500
-            }
-        },
-        {
-            "name": "Example ETHERNET",
-            "url": "http://10.3.41.15:8002/index.php?zone=dormnet",
-            "payload": "&auth_user=85795013%40myschool.com&auth_pass=123455678&redirurl=&accept=Login",
-            "internet_check_url": "8.8.8.8",
-            "headers": {
-                "Content-Type": "application/x-www-form-urlencoded",
-                "Connection": "keep-alive",
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36 Edg/118.0.2088.69"
-            },
-            "check_every_second": 600,
-            "dialog_geometry": {
-                "width": 1024,
-                "height": 500
-            }
-        }
-    ]
+  "icon_path": "/path/to/your/icon.png",
+  "profiles": [
+    {
+      "name": "Example Wi-Fi",
+      "ssid": "EXAMPLE_WIFI_5G",
+      "url": "https://connect.schoolwifi.com/api/portal/dynamic/authenticate",
+      "internet_check_url": "8.8.8.8",
+      "target_url": "https://example.com",
+      "firefox_options": {
+        "profile": "/path/to/firefox/profile"
+      },
+      "payload": {
+        "username": "85795013@myschool.com",
+        "password": "123455678"
+      },
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "Connection": "keep-alive",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
+      },
+      "check_every_second": 600,
+      "dialog_geometry": {
+        "width": 1024,
+        "height": 500
+      }
+    },
+    {
+      "name": "Example ETHERNET",
+      "url": "http://10.3.41.15:8002/index.php?zone=dormnet",
+      "payload": "&auth_user=85795013%40myschool.com&auth_pass=123455678&redirurl=&accept=Login",
+      "internet_check_url": "8.8.8.8",
+      "target_url": "https://example.com",
+      "firefox_options": {
+        "profile": "/path/to/firefox/profile"
+      },
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Connection": "keep-alive",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36 Edg/118.0.2088.69"
+      },
+      "check_every_second": 600,
+      "dialog_geometry": {
+        "width": 1024,
+        "height": 500
+      }
+    }
+  ]
 }
 ```
 
 
-> [!CAUTION]
-> Recent Windows updates restricts third-party apps from accessing Wi-Fi names unless location services are enabled. To fix this, turn on location services in your settings. For more details, check the article from 04/02/2024 [Changes to API behavior for Wi-Fi access and location](https://learn.microsoft.com/en-us/windows/win32/nativewifi/wi-fi-access-location-changes).
+## `Setting up as a Systemd Service (Linux)`
+
+For automatic startup on Linux systems, you can set up HotspotAutoLogin as a systemd user service:
+
+1. **Install the service file:**
+   ```bash
+   cp main/hotspot-auto-login.service ~/.config/systemd/user/
+   ```
+
+2. **Edit the service file to match your paths:**
+   ```bash
+   nano ~/.config/systemd/user/hotspot-auto-login.service
+   ```
+   Update the paths in `WorkingDirectory` and `ExecStart` to point to your actual installation directory. For example:
+   ```
+   WorkingDirectory=/home/yourusername/HotspotAutoLogin/main
+   ExecStart=/home/yourusername/HotspotAutoLogin/main/.venv/bin/python /home/yourusername/HotspotAutoLogin/main/HotspotAutoLogin_Linux.py --profile "Your Profile Name"
+   ```
+
+3. **Reload systemd and enable the service:**
+   ```bash
+   systemctl --user daemon-reload
+   systemctl --user enable hotspot-auto-login.service
+   ```
+
+4. **Start the service:**
+   ```bash
+   systemctl --user start hotspot-auto-login.service
+   ```
+
+5. **Check service status:**
+   ```bash
+   systemctl --user status hotspot-auto-login.service
+   ```
+
+The service will now start automatically when you log in to your Linux system.
 
 > [!NOTE]
 > - The script relies on the assumption that the web portal uses basic authentication. If the portal uses a more complex login mechanism, additional adjustments may be necessary.
-> - This script is primarily intended for Windows. Adaptations might be needed for other operating systems.
+> - This script supports both Windows and Linux operating systems. Adaptations might be needed for other operating systems.
 
 ## Disclaimer
 > Use this script responsibly and only on networks where you have the right to access and use the provided services. Unauthorized access to networks is illegal and unethical.

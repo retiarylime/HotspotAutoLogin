@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=HotspotAutoLogin
+Comment=Automatically log in to Wi-Fi hotspots
+Exec=/path/HotspotAutoLogin/main/.venv/bin/python /path/HotspotAutoLogin/main/HotspotAutoLogin_Linux2.py
+Icon=/path/HotspotAutoLogin/main/icon.png
+Terminal=false
+Type=Application
+Categories=Utility;Network;
+PrefersNonDefaultGPU=false

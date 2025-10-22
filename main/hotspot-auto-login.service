@@ -1,0 +1,16 @@
+[Unit]
+Description=Hotspot Auto Login GUI Script
+After=graphical-session.target
+
+[Service]
+Type=simple
+WorkingDirectory=/path/HotspotAutoLogin/main
+#ExecStartPre=/usr/bin/sleep 5
+ExecStart=/path/HotspotAutoLogin/main/.venv/bin/python /path/HotspotAutoLogin/main/HotspotAutoLogin_Linux.py --profile "Example Wi-Fi"
+Restart=on-failure
+#RestartSec=10
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=~/.Xauthority
+
+[Install]
+WantedBy=default.target

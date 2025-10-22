@@ -1,4 +1,7 @@
 urllib3==1.26.18
 requests==2.32.3
 pystray==0.19.5
+pillow==9.1.0
 dnspython==2.7.0
+pygobject
+selenium
