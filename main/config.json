@@ -1,40 +1,53 @@
 {
-    "profiles": [
-        {
-            "name": "Example Wi-Fi",
-            "ssid": "EXAMPLE_WIFI_5G",
-            "url": "https://connect.schoolwifi.com/api/portal/dynamic/authenticate",
-            "internet_check_url": "8.8.8.8",
-            "payload": {
-                "username": "85795013@myschool.com",
-                "password": "123455678"
-            },
-            "headers": {
-                "Content-Type": "application/json;charset=UTF-8",
-                "Connection": "keep-alive",
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
-            },
-            "check_every_second": 600,
-            "dialog_geometry": {
-                "width": 1024,
-                "height": 500
-            }
-        },
-        {
-            "name": "Example ETHERNET",
-            "url": "http://10.3.41.15:8002/index.php?zone=dormnet",
-            "payload": "&auth_user=85795013%40myschool.com&auth_pass=123455678&redirurl=&accept=Login",
-            "internet_check_url": "8.8.8.8",
-            "headers": {
-                "Content-Type": "application/x-www-form-urlencoded",
-                "Connection": "keep-alive",
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36 Edg/118.0.2088.69"
-            },
-            "check_every_second": 600,
-            "dialog_geometry": {
-                "width": 1024,
-                "height": 500
-            }
-        }
-    ]
+  "icon_path": "/home/rl/.github/HotspotAutoLogin/main/icon.png",
+  "profiles": [
+    {
+      "name": "Wifi Mahallah 5G",
+      "ssid": "IIUM-Student",
+      "url": "http://10.122.1.76/guest/IIUM_Portal.php?_browser=1",
+      "internet_check_url": "10.122.64.1",
+      "target_url": "https://www.iium.edu.my/v2/",
+      "firefox_options": {
+        "profile": "/home/rl/.mozilla/firefox/eqok0bty.default"
+      },
+      "payload": {
+        "user": "2013794",
+        "password": "K@nderi1206"
+      },
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Connection": "keep-alive",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+      },
+      "check_every_second": 600,
+      "dialog_geometry": {
+        "width": 1024,
+        "height": 500
+      }
+    },
+    {
+      "name": "Wifi Mahallah 2.4G",
+      "ssid": "WiFI@IIUM-MAHALLAH-2.4GHz",
+      "url": "http://10.122.1.76/guest/IIUM_Portal.php?_browser=1s",
+      "internet_check_url": "10.122.16.1",
+      "target_url": "https://www.iium.edu.my/v2/",
+      "firefox_options": {
+        "profile": "/home/rl/.mozilla/firefox/eqok0bty.default"
+      },
+      "payload": {
+        "username": "2013794",
+        "password": "K@nderi1206"
+      },
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Connection": "keep-alive",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+      },
+      "check_every_second": 600,
+      "dialog_geometry": {
+        "width": 1024,
+        "height": 500
+      }
+    }
+  ]
 }
